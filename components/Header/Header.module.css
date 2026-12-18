@@ -128,7 +128,10 @@
     height: 100%;
     background-color: var(--background-colour);
     right: -100%;
-    transition: right var(--duration-slow) var(--easing-emphasized);
+    /* Hidden, not just off-screen, so closed links can't be reached by keyboard. */
+    visibility: hidden;
+    transition: right var(--duration-slow) var(--easing-emphasized),
+      visibility var(--duration-slow);
     z-index: 900;
     padding: var(--space-9) var(--space-6);
     display: flex;
@@ -144,6 +147,7 @@
 
   .header nav .show {
     right: 0;
+    visibility: visible;
   }
 
   .header nav input:checked>body,

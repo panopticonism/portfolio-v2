@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import styles from "./Notion.module.css";
 import { Callout } from "./Callout";
@@ -5,8 +6,24 @@ import { Code } from "./Code";
 import { Headline, Subheadline } from "./Headlines";
 import { BulletedList, NumberedList } from "./Lists";
 import { TextField } from "./TextField";
+import { groupListItems } from "lib/blocks";
 
-export const renderBlock = (block: any) => {
+/** Renders a list of blocks, with neighbouring list items inside one list. */
+export const renderBlocks = (blocks: any[]) =>
+  groupListItems(blocks).map(({ list, blocks }) => {
+    if (!list) return <div key={blocks[0].id}>{renderBlock(blocks[0])}</div>;
+
+    const List = list;
+    return (
+      <List key={blocks[0].id} className={styles.listGroup}>
+        {blocks.map((block) => (
+          <Fragment key={block.id}>{renderBlock(block)}</Fragment>
+        ))}
+      </List>
+    );
+  });
+
+const renderBlock = (block: any) => {
   const { type, id } = block;
   const value = block[type];
 
@@ -44,9 +61,7 @@ export const renderBlock = (block: any) => {
           <summary>
             <TextField text={value.rich_text} />
           </summary>
-          {value.children?.map((block: any) => (
-            <div key={block.id}>{renderBlock(block)}</div>
-          ))}
+          {value.children && renderBlocks(value.children)}
         </details>
       );
     case "child_page":

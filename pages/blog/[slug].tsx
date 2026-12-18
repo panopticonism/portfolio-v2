@@ -1,6 +1,6 @@
 import Footer from "components/Footer/Footer";
 import Header from "components/Header/Header";
-import { renderBlock } from "components/Notion/Blocks";
+import { renderBlocks } from "components/Notion/Blocks";
 import { GetStaticPaths, GetStaticProps } from "next";
 import styles from "./Post.module.css";
 import { ThemeSwitch } from "components/ThemeSwitch/ThemeSwitch";
@@ -29,9 +29,7 @@ export default function Post({ post, blocks }: PostProps) {
       <article className={styles.container}>
         <h1>{post.title}</h1>
         <section className={styles.articleSection}>
-          {blocks.map((block) => (
-            <div key={block.id}>{renderBlock(block)}</div>
-          ))}
+          {renderBlocks(blocks)}
         </section>
         {post.previewUrl && <Socials isBlog url={post.previewUrl} />}
       </article>

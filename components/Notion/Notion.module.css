@@ -84,6 +84,11 @@
     color: var(--primary-colour-hover);
 }
 
+.listGroup {
+    margin: 0;
+    padding: 0;
+}
+
 .list {
     overflow-wrap: break-word;
     margin: var(--space-2) 0;

@@ -36,5 +36,6 @@ Notion ──> lib/ (fetch + map to slim types) ───────┼─> /bl
 | ------------------- | ----------------------------------- |
 | `npm run dev`       | Development server                  |
 | `npm run build`     | Production build                    |
+| `npm run lint`      | ESLint                              |
 | `npm run typecheck` | TypeScript check                    |
 | `npm test`          | Unit tests (Vitest) for `lib/`      |
