@@ -1,23 +1,35 @@
+/* Phones: everything stacked. */
 .intro {
   display: grid;
-  gap: var(--space-4);
+  grid-template:
+    "name"
+    "portrait"
+    "pitch"
+    "socials"
+    "code"
+    "actions" / 100%;
   padding: var(--space-2) 0 var(--space-6);
 }
 
-.portrait {
-  display: block;
-  width: 160px;
-  height: auto;
+.text {
+  display: contents;
 }
 
-.text {
-  min-width: 0;
+.portrait {
+  grid-area: portrait;
+  display: block;
+  justify-self: center;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
 }
 
 /* Overrides the page-title style in App.styles.css. */
 .text .name {
+  grid-area: name;
   margin: 0 0 var(--space-3);
-  font-size: clamp(52px, 7vw, 88px);
+  /* As large as fits on one line. */
+  font-size: min(12.2vw, 80px);
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: 0;
@@ -25,29 +37,87 @@
 }
 
 .pitch {
+  grid-area: pitch;
   max-width: 520px;
-  margin: 0 0 var(--space-5);
-  font-size: 19px;
+  margin: var(--space-4) 0 0;
+  font-size: 18px;
+  line-height: 1.5;
   color: var(--text-colour-muted);
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4) var(--space-5);
-  margin-top: var(--space-5);
+.socials {
+  grid-area: socials;
+  margin-top: var(--space-2);
 }
 
-@media (min-width: 900px) {
+.code {
+  grid-area: code;
+  min-width: 0;
+}
+
+.actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-5);
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 700px) {
   .intro {
-    grid-template-columns: 1fr var(--wide-column);
+    grid-template: none / 1fr var(--wide-column);
     gap: var(--column-gap);
     align-items: center;
     padding: var(--space-5) 0 var(--space-7);
   }
 
   .portrait {
-    width: 100%;
+    grid-area: auto;
+  }
+
+  .text {
+    display: grid;
+    grid-template:
+      "name"
+      "pitch"
+      "socials"
+      "code"
+      "actions" / 100%;
+    min-width: 0;
+  }
+
+  .text .name {
+    font-size: clamp(48px, 7vw, 88px);
+  }
+
+  .pitch {
+    margin: 0 0 var(--space-2);
+    font-size: 19px;
+    line-height: inherit;
+  }
+
+  .socials {
+    margin: 0;
+  }
+}
+
+/* Room for the profiles next to the buttons. */
+@media (min-width: 900px) {
+  .portrait {
+    max-width: none;
+  }
+
+  .text {
+    grid-template:
+      "name name"
+      "pitch pitch"
+      "code code"
+      "actions socials" / auto 1fr;
+    column-gap: var(--space-5);
+    align-items: center;
+  }
+
+  .socials {
+    margin-top: var(--space-2);
   }
 }

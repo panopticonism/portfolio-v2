@@ -32,14 +32,13 @@
   background: var(--block);
 }
 
-/* Contained, not cropped: some images are cut-outs on a transparent background. */
+/* Never cropped. 16 / 10 only holds the space until the image has loaded. */
 .stage img {
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: contain;
-  object-position: left;
+  height: auto;
+  aspect-ratio: auto 16 / 10;
   filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
   transition: transform 400ms var(--easing-emphasized);
 }
@@ -98,19 +97,17 @@
 
 .earlier {
   display: grid;
-  grid-template-columns: 96px 1fr;
-  gap: var(--space-3) var(--space-4);
+  gap: var(--space-4) var(--space-5);
   align-items: start;
-  padding: var(--space-5) 0;
+  padding: var(--space-6) 0;
   border-top: 1px solid var(--divider);
 }
 
 .thumbnail img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  object-position: top;
 }
 
 .earlier h3 {
@@ -133,7 +130,6 @@
 }
 
 .earlier .links {
-  grid-column: 2;
   gap: var(--space-1) var(--space-5);
   font-size: 15px;
   font-weight: 700;
@@ -147,6 +143,18 @@
 
 .earlier .links a:hover {
   color: var(--primary-colour);
+}
+
+/* Below this the images go above the text, to stay large enough to read. */
+@media (min-width: 600px) {
+  .earlier {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 240px 1fr;
+  }
+
+  .thumbnail {
+    grid-row: span 2;
+  }
 }
 
 @media (min-width: 900px) {
@@ -178,13 +186,14 @@
     inset: 0 18% 0 0;
   }
 
-  .featured:nth-child(even) .stage img {
-    object-position: right;
+  .earlier {
+    grid-template-rows: auto;
+    grid-template-columns: 280px 1fr auto;
+    gap: var(--column-gap);
   }
 
-  .earlier {
-    grid-template-columns: 165px 1fr auto;
-    gap: var(--column-gap);
+  .thumbnail {
+    grid-row: auto;
   }
 
   .earlier p {
@@ -192,7 +201,6 @@
   }
 
   .earlier .links {
-    grid-column: auto;
     /* Level with the project's name. */
     margin-top: calc(-1 * var(--space-1));
   }

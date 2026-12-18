@@ -13,7 +13,11 @@ const EarlierWork = ({ projects }: { projects: Project[] }) => {
       {earlier.map((project) => (
         <article key={project.id} className={styles.earlier}>
           <div className={styles.thumbnail}>
-            <ProjectImage project={project} widths={[400]} sizes="165px" />
+            <ProjectImage
+              project={project}
+              widths={[400, 800, 1200]}
+              sizes="(min-width: 900px) 280px, (min-width: 600px) 240px, calc(100vw - 48px)"
+            />
           </div>
           <div>
             <h3>{project.title}</h3>

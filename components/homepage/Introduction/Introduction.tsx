@@ -22,7 +22,7 @@ const Introduction = ({ blocks }: { blocks: FrontpageCodeBlock[] }) => (
       className={styles.portrait}
       src="/illustrated-self-700.webp"
       srcSet={portraitSrcSet}
-      sizes="(min-width: 900px) 460px, 160px"
+      sizes="(min-width: 900px) 460px, (min-width: 700px) 40vw, 340px"
       alt={`Illustrated portrait of ${AUTHOR_NAME}`}
       width={1000}
       height={1000}
@@ -32,14 +32,18 @@ const Introduction = ({ blocks }: { blocks: FrontpageCodeBlock[] }) => (
     <div className={styles.text}>
       <h1 className={`${styles.name} ${handwriting.className}`}>{AUTHOR_NAME}</h1>
       <p className={styles.pitch}>{PITCH}</p>
-      {blocks.map((block) => (
-        <Code key={block.id} content={block.content} html={block.html} allowCopy={false} />
-      ))}
+      <div className={styles.code}>
+        {blocks.map((block) => (
+          <Code key={block.id} content={block.content} html={block.html} allowCopy={false} />
+        ))}
+      </div>
       <div className={styles.actions}>
         <ButtonLink href="#projects" variant="primary">
           View projects
         </ButtonLink>
         <ButtonLink href="#contact_me">Contact me</ButtonLink>
+      </div>
+      <div className={styles.socials}>
         <Socials />
       </div>
     </div>
