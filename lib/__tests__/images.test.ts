@@ -1,5 +1,37 @@
 import { describe, expect, it } from "vitest";
-import { absoluteUrl, contentfulImage, contentfulSrcSet } from "../images";
+import {
+  absoluteUrl,
+  contentfulImage,
+  contentfulSrcSet,
+  imageAtWidth,
+  imageSrcSet,
+  notionImage,
+} from "../images";
+
+const editedAt = "2026-01-28T10:00:00.000Z";
+const uploaded = notionImage("project", "abc", editedAt);
+const hosted = "https://example.com/a.png";
+
+describe("notionImage", () => {
+  it("gets a new address when the page is edited", () => {
+    expect(uploaded).toBe(`/api/notion-image/project/abc?v=${Date.parse(editedAt)}`);
+    expect(notionImage("project", "abc", "2026-01-29T10:00:00.000Z")).not.toBe(uploaded);
+  });
+});
+
+describe("imageAtWidth and imageSrcSet", () => {
+  it("request resized versions of uploaded images", () => {
+    expect(imageAtWidth(uploaded, 800)).toBe(`${uploaded}&w=800`);
+    expect(imageSrcSet(uploaded, [400, 800])).toBe(
+      `${uploaded}&w=400 400w, ${uploaded}&w=800 800w`,
+    );
+  });
+
+  it("leave images hosted elsewhere untouched", () => {
+    expect(imageAtWidth(hosted, 800)).toBe(hosted);
+    expect(imageSrcSet(hosted, [400, 800])).toBeUndefined();
+  });
+});
 
 const photo = "https://images.ctfassets.net/space/asset/hash/Frame_261.png";
 const vector = "https://images.ctfassets.net/space/asset/hash/logo.svg";

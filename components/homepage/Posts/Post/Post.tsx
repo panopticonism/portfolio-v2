@@ -3,8 +3,9 @@ import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
 import { faBehance, faGithub } from "@fortawesome/free-brands-svg-icons";
 import { IconProp } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import type { Project } from "lib/contentful";
-import { contentfulImage, contentfulSrcSet } from "lib/images";
+import { imageAtWidth, imageSrcSet } from "lib/images";
+import type { Project } from "lib/projects";
+import { toolIcon } from "lib/tools";
 
 const Post = ({ project }: { project: Project }) => {
   const {
@@ -68,8 +69,8 @@ const Post = ({ project }: { project: Project }) => {
         <div className={styles.image_wrapper}>
           <img
             className={styles.bgImage}
-            src={contentfulImage(imageUrl, 800)}
-            srcSet={contentfulSrcSet(imageUrl, [400, 800, 1200])}
+            src={imageAtWidth(imageUrl, 800)}
+            srcSet={imageSrcSet(imageUrl, [400, 800, 1200])}
             sizes="(min-width: 900px) 420px, calc(100vw - 64px)"
             alt={title}
             loading="lazy"
@@ -87,20 +88,25 @@ const Post = ({ project }: { project: Project }) => {
         {tools.length > 0 ? (
           <div className={styles.tools}>
             <ul>
-              {tools.map((tool) => (
-                <li key={tool.id}>
-                  {tool.iconUrl && (
-                    <img
-                      src={contentfulImage(tool.iconUrl, 32)}
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  )}
-                  <p>{tool.title}</p>
-                </li>
-              ))}
+              {tools.map((tool) => {
+                const Icon = toolIcon(tool);
+                return (
+                  <li key={tool}>
+                    {typeof Icon === "string" ? (
+                      <img
+                        src={Icon}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : Icon ? (
+                      <Icon width={16} height={16} />
+                    ) : null}
+                    <p>{tool}</p>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ) : null}
