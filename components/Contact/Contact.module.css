@@ -10,18 +10,20 @@
   color: var(--text-colour-muted);
 }
 
-.form,
-.form fieldset div {
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.field {
   display: flex;
   flex-direction: column;
 }
 
-.form fieldset {
-  display: grid;
-  gap: 0 var(--space-5);
-  margin: 0;
-  padding: 0;
-  border: none;
+.error {
+  margin: var(--space-2) 0;
+  font-size: 14px;
+  color: var(--error-colour);
 }
 
 .form label {
@@ -33,7 +35,6 @@
 .form input,
 .form textarea {
   width: 100%;
-  margin-bottom: var(--space-5);
   padding: var(--space-3);
   border: 1px solid var(--input-border);
   background: var(--input-bg);
@@ -58,8 +59,13 @@
 }
 
 @media (min-width: 600px) {
-  .form fieldset {
+  .form {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .field:has(textarea),
+  .submit {
+    grid-column: 1 / -1;
   }
 }
 

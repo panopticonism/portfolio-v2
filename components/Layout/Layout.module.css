@@ -3,3 +3,20 @@
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
+
+/* Only visible once it's reached with the keyboard. */
+.skipLink {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  background: var(--primary-colour);
+  color: var(--background-colour);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus {
+  transform: none;
+}

@@ -23,7 +23,7 @@ const ProjectLinks = ({ project }: { project: Project }) => {
           href: url,
           target: "_blank",
           rel: "noreferrer",
-          "aria-label": `${project.title}: ${label}`,
+          "aria-label": `${project.title}: ${label} (opens in a new tab)`,
         };
 
         return (

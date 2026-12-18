@@ -88,7 +88,7 @@
 
 .listGroup {
     margin: 0;
-    padding: 0;
+    padding: 0 0 0 1.75em;
 }
 
 .list {
@@ -133,4 +133,8 @@
 
 .underline {
     text-decoration: underline;
+}
+
+.figure {
+    margin: var(--space-5) 0;
 }

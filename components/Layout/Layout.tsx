@@ -7,8 +7,11 @@ import styles from "./Layout.module.css";
 /** Everything the pages share: header, contact form and footer. */
 const Layout = ({ children }: { children: ReactNode }) => (
   <>
+    <a href="#content" className={styles.skipLink}>
+      Skip to content
+    </a>
     <Header />
-    <main className={styles.main}>
+    <main id="content" tabIndex={-1} className={styles.main}>
       {children}
       <Contact />
     </main>
