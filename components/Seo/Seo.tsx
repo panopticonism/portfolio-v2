@@ -4,12 +4,11 @@ import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
   SHARE_IMAGE,
-  SITE_NAME,
   SITE_URL,
 } from "lib/site";
 
 type SeoProps = {
-  /** Page-specific title; the site name is appended. Omit for the default title. */
+  /** Page-specific title; your name is appended. Omit for the default title. */
   title?: string;
   description?: string;
   /** Path of the page, starting with "/". Used for the canonical URL. */
@@ -18,7 +17,7 @@ type SeoProps = {
 };
 
 const Seo = ({ title, description, path, type = "website" }: SeoProps) => {
-  const fullTitle = title ? `${title} — ${SITE_NAME}` : DEFAULT_TITLE;
+  const fullTitle = title ? `${title} — ${AUTHOR_NAME}` : DEFAULT_TITLE;
   const metaDescription = description || DEFAULT_DESCRIPTION;
   const url = `${SITE_URL}${path}`;
   const image = `${SITE_URL}${SHARE_IMAGE}`;
@@ -30,7 +29,7 @@ const Seo = ({ title, description, path, type = "website" }: SeoProps) => {
       <link rel="canonical" href={url} />
 
       <meta property="og:type" content={type} />
-      <meta property="og:site_name" content={SITE_NAME} />
+      <meta property="og:site_name" content={AUTHOR_NAME} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={metaDescription} />
       <meta property="og:url" content={url} />

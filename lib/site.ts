@@ -4,10 +4,9 @@ import { CircleCI } from "components/icons/CircleCI";
 import type { IconProps } from "components/icons/types";
 
 export const SITE_URL = "https://mal.fyi";
-export const SITE_NAME = "MAL";
-export const DEFAULT_TITLE = "MAL — Software Engineer";
-
 export const AUTHOR_NAME = "Maria J. Almeida";
+export const DEFAULT_TITLE = `${AUTHOR_NAME} — Software Engineer`;
+
 export const PITCH =
   "Engineer with a designer's eye: I care about what we build as much as how we build it.";
 
