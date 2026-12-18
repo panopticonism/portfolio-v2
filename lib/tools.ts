@@ -1,3 +1,5 @@
+import { MCP } from "components/icons/MCP";
+import { Rust } from "components/icons/Rust";
 import { SKILLS, type Skill } from "./site";
 
 // Icons for project tools that aren't in the homepage tech stack.
@@ -6,11 +8,16 @@ const PROJECT_TOOLS: Skill[] = [
   { title: "Go", icon: "/skills/go.webp" },
   { title: "HTML", icon: "/skills/html.svg" },
   { title: "JavaScript", icon: "/skills/javascript.svg" },
+  { title: "MCP", icon: MCP },
+  { title: "Rust", icon: Rust },
   { title: "Sanity Studio", icon: "/skills/sanity-studio.webp" },
   { title: "SASS", icon: "/skills/sass.webp" },
   { title: "Svelte", icon: "/skills/svelte.webp" },
+  { title: "Swift", icon: "/skills/swift.svg" },
+  { title: "SwiftUI", icon: "/skills/swift.svg" },
   { title: "Vercel", icon: "/skills/vercel.svg" },
   { title: "Vite", icon: "/skills/vite.svg" },
+  { title: "VS Code API", icon: "/skills/vscode.svg" },
 ];
 
 const icons = new Map(
