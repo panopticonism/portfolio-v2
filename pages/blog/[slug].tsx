@@ -7,6 +7,7 @@ import { ThemeSwitch } from "components/ThemeSwitch/ThemeSwitch";
 import { Socials } from "components";
 import Seo from "components/Seo/Seo";
 import { highlightNotionBlocks } from "lib/highlightCode";
+import { withPermanentImages } from "lib/images";
 import { getPublishedPosts, notionClient } from "lib/notion";
 import { isSameNotionId, type PostSummary } from "lib/posts";
 
@@ -74,7 +75,7 @@ export const getStaticProps: GetStaticProps<PostProps, { slug: string }> = async
   return {
     props: {
       post,
-      blocks: await highlightNotionBlocks(blocks.results),
+      blocks: await highlightNotionBlocks(withPermanentImages(blocks.results)),
     },
     revalidate: 60,
   };

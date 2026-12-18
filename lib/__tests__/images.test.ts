@@ -6,6 +6,7 @@ import {
   imageAtWidth,
   imageSrcSet,
   notionImage,
+  withPermanentImages,
 } from "../images";
 
 const editedAt = "2026-01-28T10:00:00.000Z";
@@ -30,6 +31,28 @@ describe("imageAtWidth and imageSrcSet", () => {
   it("leave images hosted elsewhere untouched", () => {
     expect(imageAtWidth(hosted, 800)).toBe(hosted);
     expect(imageSrcSet(hosted, [400, 800])).toBeUndefined();
+  });
+});
+
+describe("withPermanentImages", () => {
+  it("replaces expiring links and nothing else", () => {
+    const image = {
+      id: "b1",
+      type: "image",
+      last_edited_time: editedAt,
+      image: { type: "file", caption: [], file: { url: "https://s3/x?X-Amz-Expires=3600" } },
+    };
+    const external = { id: "b2", type: "image", image: { type: "external", external: { url: hosted } } };
+    const text = { id: "b3", type: "paragraph", paragraph: {} };
+
+    const result = withPermanentImages([image, external, text]);
+
+    expect(result[0].image).toEqual({
+      type: "file",
+      caption: [],
+      file: { url: notionImage("post-image", "b1", editedAt) },
+    });
+    expect(result.slice(1)).toEqual([external, text]);
   });
 });
 

@@ -75,14 +75,14 @@ const isPublished = (page: PageObjectResponse) => {
   return status?.type === "status" && status.status?.name === PUBLISHED_STATUS;
 };
 
-const toIcon = (icon: PageObjectResponse["icon"]): PostIcon => {
+const toIcon = ({ id, icon, last_edited_time }: PageObjectResponse): PostIcon => {
   switch (icon?.type) {
     case "emoji":
       return { type: "emoji", emoji: icon.emoji };
     case "external":
       return { type: "image", url: icon.external.url };
     case "file":
-      return { type: "image", url: icon.file.url };
+      return { type: "image", url: notionImage("post-icon", id, last_edited_time) };
     default:
       return null;
   }
@@ -99,7 +99,7 @@ const toPost = (page: PageObjectResponse): Omit<PostSummary, "slug"> => {
       Tags?.type === "multi_select"
         ? Tags.multi_select.map(({ id, name }) => ({ id, name }))
         : [],
-    icon: toIcon(page.icon),
+    icon: toIcon(page),
     date: (date?.type === "date" && date.date?.start) || page.created_time,
     previewUrl: Preview?.type === "url" ? Preview.url : null,
   };
@@ -199,16 +199,28 @@ const getPage = async (id: string, databaseId: string) => {
 
 /**
  * A fresh link to an uploaded image, or null unless it belongs to a published
- * project. Anyone can call the image route, so drafts must not resolve.
+ * project or post. Anyone can call the image route, so drafts must not resolve.
  */
 export const getImageLink = async (
   kind: ImageKind,
   id: string,
 ): Promise<string | null> => {
-  if (kind !== "project") return null;
+  if (kind === "project") {
+    const page = await getPage(id, await getProjectsId());
+    if (!page || !isPublishedProject(page)) return null;
+    const image = projectImage(page);
+    return image && "file" in image ? image.file.url : null;
+  }
 
-  const page = await getPage(id, await getProjectsId());
-  if (!page || !isPublishedProject(page)) return null;
-  const image = projectImage(page);
-  return image && "file" in image ? image.file.url : null;
+  if (kind === "post-icon") {
+    const page = await getPage(id, await getBlogId());
+    if (!page || !isPublished(page)) return null;
+    return page.icon?.type === "file" ? page.icon.file.url : null;
+  }
+
+  const block = await notionClient.blocks.retrieve({ block_id: id });
+  if (!isFullBlock(block) || block.type !== "image") return null;
+  if (block.parent.type !== "page_id" || block.image.type !== "file") return null;
+  const page = await getPage(block.parent.page_id, await getBlogId());
+  return page && isPublished(page) ? block.image.file.url : null;
 };
