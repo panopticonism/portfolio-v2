@@ -9,8 +9,8 @@ import styles from "./Introduction.module.css";
 // Old-school script for the name, self-hosted by next/font.
 const handwriting = Allura({ subsets: ["latin"], weight: "400" });
 
-// Pre-resized WebP copies of public/illustrated-self.png (the PNG is kept for
-// social previews). Plain <img> rather than next/image: next/image on this page
+// Pre-resized WebP copies of public/illustrated-self.png (the PNG is the
+// original). Plain <img> rather than next/image: next/image on this page
 // breaks Turbopack dev in Next 16.4 ("module factory is not available").
 const portraitSrcSet = [400, 700, 1000]
   .map((width) => `/illustrated-self-${width}.webp ${width}w`)

@@ -1,8 +1,9 @@
 import Head from "next/head";
 import {
+  AUTHOR_NAME,
   DEFAULT_DESCRIPTION,
-  DEFAULT_OG_IMAGE,
   DEFAULT_TITLE,
+  SHARE_IMAGE,
   SITE_NAME,
   SITE_URL,
 } from "lib/site";
@@ -20,7 +21,7 @@ const Seo = ({ title, description, path, type = "website" }: SeoProps) => {
   const fullTitle = title ? `${title} — ${SITE_NAME}` : DEFAULT_TITLE;
   const metaDescription = description || DEFAULT_DESCRIPTION;
   const url = `${SITE_URL}${path}`;
-  const image = `${SITE_URL}${DEFAULT_OG_IMAGE}`;
+  const image = `${SITE_URL}${SHARE_IMAGE}`;
 
   return (
     <Head>
@@ -34,8 +35,11 @@ const Seo = ({ title, description, path, type = "website" }: SeoProps) => {
       <meta property="og:description" content={metaDescription} />
       <meta property="og:url" content={url} />
       <meta property="og:image" content={image} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={`${AUTHOR_NAME}, software engineer`} />
 
-      <meta name="twitter:card" content="summary" />
+      <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:image" content={image} />
