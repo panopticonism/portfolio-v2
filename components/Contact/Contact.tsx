@@ -36,7 +36,6 @@ const Contact = () => {
               label="Company's name"
               autoComplete="organization"
               errors={errors}
-              required
             />
             <Field
               name="email"
