@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useSyncExternalStore } from "react";
 
 export type Theme = "light" | "dark";
 
@@ -12,15 +12,22 @@ const ThemeContext = createContext<{
     setTheme: () => { },
 });
 
-// The theme class lives on <html>. pages/_document.tsx sets it before first
-// paint; this provider keeps React state, the class and localStorage in sync.
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-    const [theme, setThemeState] = useState<Theme>("dark");
+const listeners = new Set<() => void>();
 
-    useEffect(() => {
-        const isLight = document.documentElement.classList.contains("theme-light");
-        setThemeState(isLight ? "light" : "dark");
-    }, []);
+const subscribe = (listener: () => void) => {
+    listeners.add(listener);
+    return () => {
+        listeners.delete(listener);
+    };
+};
+
+const currentTheme = (): Theme =>
+    document.documentElement.classList.contains("theme-light") ? "light" : "dark";
+
+// The theme class on <html> is the source of truth. pages/_document.tsx sets it
+// before first paint; this provider reads it, updates it and saves the choice.
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+    const theme = useSyncExternalStore<Theme>(subscribe, currentTheme, () => "dark");
 
     const setTheme = useCallback((next: Theme) => {
         const root = document.documentElement;
@@ -31,7 +38,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         } catch {
             // Storage can be unavailable (private mode); the theme still applies.
         }
-        setThemeState(next);
+        listeners.forEach((listener) => listener());
     }, []);
 
     return (
