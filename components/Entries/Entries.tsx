@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { imageAtWidth } from "lib/images";
-import type { PostSummary } from "lib/posts";
+import { formatDate, type PostSummary } from "lib/posts";
 import styles from "./Entries.module.css";
 
 export const Entries = ({ posts }: { posts: PostSummary[] }) => (
   <ul className={styles.entries}>
-    {posts.map(({ id, slug, title, summary, tags, icon }) => (
+    {posts.map(({ id, slug, title, summary, tags, icon, date }) => (
       <li key={id} className={styles.entry}>
         <span className={styles.icon} aria-hidden="true">
           {icon?.type === "emoji" && icon.emoji}
@@ -18,9 +18,14 @@ export const Entries = ({ posts }: { posts: PostSummary[] }) => (
             <Link href={`/blog/${slug}`}>{title}</Link>
           </h2>
           {summary && <p className={styles.summary}>{summary}</p>}
-          {tags.length > 0 && (
-            <p className={styles.tags}>{tags.map(({ name }) => name).join(" · ")}</p>
-          )}
+          <p className={styles.meta}>
+            <time dateTime={date}>{formatDate(date)}</time>
+            {tags.length > 0 && (
+              <span className={styles.tags}>
+                {tags.map(({ name }) => name).join(" · ")}
+              </span>
+            )}
+          </p>
         </div>
       </li>
     ))}

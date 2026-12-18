@@ -14,9 +14,11 @@ type SeoProps = {
   /** Path of the page, starting with "/". Used for the canonical URL. */
   path: string;
   type?: "website" | "article";
+  /** When an article was published. */
+  date?: string;
 };
 
-const Seo = ({ title, description, path, type = "website" }: SeoProps) => {
+const Seo = ({ title, description, path, type = "website", date }: SeoProps) => {
   const fullTitle = title ? `${title} — ${AUTHOR_NAME}` : DEFAULT_TITLE;
   const metaDescription = description || DEFAULT_DESCRIPTION;
   const url = `${SITE_URL}${path}`;
@@ -29,6 +31,7 @@ const Seo = ({ title, description, path, type = "website" }: SeoProps) => {
       <link rel="canonical" href={url} />
 
       <meta property="og:type" content={type} />
+      {date && <meta property="article:published_time" content={date} />}
       <meta property="og:site_name" content={AUTHOR_NAME} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={metaDescription} />

@@ -6,7 +6,7 @@ import Seo from "components/Seo/Seo";
 import { highlightNotionBlocks } from "lib/highlightCode";
 import { withPermanentImages } from "lib/images";
 import { getPublishedPosts, notionClient } from "lib/notion";
-import { isSameNotionId, type PostSummary } from "lib/posts";
+import { formatDate, isSameNotionId, type PostSummary } from "lib/posts";
 
 type PostProps = {
   post: PostSummary;
@@ -21,9 +21,13 @@ export default function Post({ post, blocks }: PostProps) {
         description={post.summary}
         path={`/blog/${post.slug}`}
         type="article"
+        date={post.date}
       />
       <article className={styles.article}>
         <h1>{post.title}</h1>
+        <p className={styles.date}>
+          <time dateTime={post.date}>{formatDate(post.date)}</time>
+        </p>
         {renderBlocks(blocks)}
         {post.previewUrl && (
           <p className={styles.source}>

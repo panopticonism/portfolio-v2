@@ -42,10 +42,17 @@
   color: var(--text-colour-muted);
 }
 
-.tags {
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
   margin: var(--space-2) 0 0;
   font-family: var(--buttons-font);
   font-size: 14px;
+  color: var(--text-colour-muted);
+}
+
+.tags {
   color: var(--primary-colour);
 }
 

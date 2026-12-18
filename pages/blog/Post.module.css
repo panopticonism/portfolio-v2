@@ -3,9 +3,20 @@
   margin: 0 auto;
 }
 
+.article h1 {
+  margin-bottom: var(--space-3);
+}
+
 .article p {
   font-size: 17px;
   line-height: 1.75;
+}
+
+.article .date {
+  margin: 0 0 var(--space-5);
+  font-family: var(--buttons-font);
+  font-size: 15px;
+  color: var(--text-colour-muted);
 }
 
 .source a {
