@@ -1,230 +1,116 @@
 .header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  position: relative;
-  padding: var(--space-5) var(--space-6);
+  justify-content: space-between;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--gutter);
 }
 
-.logo_link {
-  display: inline-flex;
-  line-height: 0;
-}
-
-.logo_link svg {
-  width: 30px;
-  height: 63px;
-}
-
-@media (min-width: 700px) {
-  .logo_link svg {
-    width: 50px;
-    height: 83px;
-  }
+.logo {
+  display: flex;
 }
 
 .list {
-  list-style: none;
+  margin: 0;
   padding: 0;
+  list-style: none;
 }
 
-.header nav li {
-  margin: var(--space-3) 0;
-}
-
-.header nav li a {
-  text-decoration: none;
-  color: var(--text-colour);
+.list a {
+  padding: var(--space-2) 0;
   font-family: var(--buttons-font);
   font-weight: 700;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  position: relative;
-  padding: var(--space-1) 0;
+  letter-spacing: 0.02em;
   transition: color var(--duration-fast) var(--easing-standard);
 }
 
-.header nav li a:hover {
+.list a:hover {
   color: var(--primary-colour);
 }
 
-.header nav .list li a:after {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 2px;
-  bottom: -2px;
-  left: 0;
-  background-color: var(--primary-colour);
-  transform: scaleX(0);
-  transform-origin: bottom right;
-  transition: transform var(--duration-base) var(--easing-emphasized);
-}
-
-.header nav .list li a:not(.contact_me a):hover:after {
-  transform-origin: bottom left;
-  transform: scaleX(1);
-}
-
-/* BURGER MENU */
-.closeBox {
-  width: 30px;
-  height: 30px;
-  cursor: pointer;
-  position: absolute;
-  right: var(--space-6);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 999;
-  background: none;
-  border: none;
+.burger {
+  position: relative;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 calc(-1 * var(--space-2)) 0 auto;
   padding: 0;
 }
 
-.closeBtn,
-.closeBtn::before,
-.closeBtn::after {
-  display: block;
-  position: absolute;
-  right: 0;
-  width: 30px;
+.burger span,
+.burger span::before,
+.burger span::after {
+  width: 28px;
   height: 2px;
-  background-color: var(--text-colour);
-  transition: transform var(--duration-base) var(--easing-emphasized),
-    top var(--duration-base) var(--easing-emphasized);
+  background: var(--text-colour);
+  transition: transform var(--duration-base) var(--easing-emphasized);
 }
 
-.show>.closeBtn {
+.burger span {
+  position: relative;
+}
+
+.burger span::before,
+.burger span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateY(-8px);
+}
+
+.burger span::after {
+  transform: translateY(8px);
+}
+
+.burger.open span {
   transform: rotate(45deg);
 }
 
-.show>.closeBtn::before {
-  top: 0;
-  transform: rotate(0deg);
+.burger.open span::before {
+  transform: none;
 }
 
-.show>.closeBtn::after {
-  top: 0;
+.burger.open span::after {
   transform: rotate(90deg);
 }
 
-.closeBtn::before {
-  content: "";
-  top: -8px;
-}
-
-.closeBtn::after {
-  content: "";
-  top: 8px;
-}
-
-@media screen and (max-width: 1200px) {
-  .header nav .list {
+@media (max-width: 799.98px) {
+  .list {
     position: fixed;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: var(--background-colour);
-    right: -100%;
-    /* Hidden, not just off-screen, so closed links can't be reached by keyboard. */
-    visibility: hidden;
-    transition: right var(--duration-slow) var(--easing-emphasized),
-      visibility var(--duration-slow);
-    z-index: 900;
-    padding: var(--space-9) var(--space-6);
+    inset: 0;
+    z-index: 50;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--space-2);
+    gap: var(--space-6);
+    background: var(--background-colour);
+    font-size: 22px;
+    /* Hidden, not just transparent, so closed links can't be reached by keyboard. */
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--easing-standard),
+      visibility var(--duration-base);
   }
 
-  .header nav .list li {
-    margin: var(--space-4) 0;
-  }
-
-  .header nav .show {
-    right: 0;
+  .list.open {
     visibility: visible;
-  }
-
-  .header nav input:checked>body,
-  .header nav input:checked~#root {
-    overflow: hidden;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .header nav .list li a:hover:after {
-    transform-origin: bottom left;
-    transform: scaleX(1);
+    opacity: 1;
   }
 }
 
-@media screen and (min-width: 1201px) {
-  .header {
-    max-width: 1200px;
-    margin: auto;
-    padding: var(--space-5) 0;
-  }
-
-  .closeBox {
+/* Same width as DESKTOP in Header.tsx. */
+@media (min-width: 800px) {
+  .burger {
     display: none;
   }
 
-  .header nav .list {
+  .list {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
     gap: var(--space-6);
-    margin: 0;
-  }
-
-  .header nav .list li {
-    margin: 0;
-  }
-
-  .header nav .list li.contact_me a {
-    border: 1px solid var(--primary-colour);
-    padding: 10px 20px;
-    position: relative;
-    overflow: hidden;
-    font-family: var(--buttons-font);
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    transition: color var(--duration-base) var(--easing-standard);
-  }
-
-  .header nav .list li.contact_me a::before {
-    content: "";
-    position: absolute;
-    background: var(--primary-colour);
-    bottom: 0;
-    left: 0;
-    right: 0;
-    top: 100%;
-    z-index: 1;
-    transition: top var(--duration-base) var(--easing-emphasized);
-  }
-
-  .header nav .list li.contact_me a::after {
-    display: none;
-  }
-
-  .header nav .list li.contact_me a span {
-    position: relative;
-    z-index: 2;
-    transition: color var(--duration-base) var(--easing-standard);
-  }
-
-  .header nav .list li.contact_me a:hover::before {
-    top: 0;
-  }
-
-  .header nav .list li.contact_me a:hover span {
-    color: var(--background-colour);
+    font-size: 15px;
   }
 }

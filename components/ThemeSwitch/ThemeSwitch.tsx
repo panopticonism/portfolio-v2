@@ -8,7 +8,6 @@ export const ThemeSwitch = () => {
 
     return (
         <label className={styles.switch}>
-            <span className={styles.srOnly}>Dark mode</span>
             <input
                 type="checkbox"
                 role="switch"

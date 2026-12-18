@@ -1,81 +1,67 @@
-import styles from "./Header.module.css";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import useScreenSize from "hooks/useScreenSize";
 import { Logo } from "components/icons/Logo";
+import styles from "./Header.module.css";
+
+const LINKS = [
+  { href: "/#projects", label: "Projects" },
+  { href: "/#approach", label: "What I bring" },
+  { href: "/blog", label: "Blog" },
+  { href: "#contact_me", label: "Contact me" },
+];
+
+// Same width as the breakpoint in Header.module.css.
+const DESKTOP = "(min-width: 800px)";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const toggle = () => setIsOpen(!isOpen);
   const close = () => setIsOpen(false);
-  const { isDesktop } = useScreenSize();
 
+  // While the mobile menu covers the page: no scrolling behind it, and it
+  // closes on Escape or when the window grows into the desktop layout.
   useEffect(() => {
-    if (isOpen === true && !isDesktop) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
-  }, [isDesktop, isOpen]);
+    if (!isOpen) return;
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close();
     };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, []);
+    const desktop = window.matchMedia(DESKTOP);
 
-  useEffect(() => {
-    setTimeout(() => {
-      const id = window.location.hash.slice(1);
-      const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView();
-      }
-    }, 700);
-  }, []);
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", close);
+
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", close);
+    };
+  }, [isOpen]);
 
   return (
     <header className={styles.header}>
-      <Link href="/" aria-label="Home" className={styles.logo_link}>
-        <Logo width={50} height={83} />
+      <Link href="/" aria-label="Home" className={styles.logo} onClick={close}>
+        <Logo width={38} height={40} />
       </Link>
       <button
         type="button"
-        className={`${styles.closeBox} ${isOpen ? styles.show : ""}`}
-        onClick={toggle}
+        className={`${styles.burger} ${isOpen ? styles.open : ""}`}
+        onClick={() => setIsOpen(!isOpen)}
         aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
         aria-expanded={isOpen}
         aria-controls="primary-nav"
       >
-        <span className={styles.closeBtn} aria-hidden="true"></span>
+        <span aria-hidden="true" />
       </button>
       <nav aria-label="Primary">
-        <ul
-          id="primary-nav"
-          className={`${styles.list} ${isOpen ? styles.show : ""}`}
-        >
-          <li>
-            <Link href="/#steps" onClick={close}>
-              Competences
-            </Link>
-          </li>
-          <li>
-            <Link href="/#projects" onClick={close}>
-              Projects
-            </Link>
-          </li>
-          <li>
-            <Link href="/blog" onClick={close}>
-              Blog
-            </Link>
-          </li>
-          <li className={styles.contact_me}>
-            <Link href="#contact_me" onClick={close}>
-              <span>Contact me</span>
-            </Link>
-          </li>
+        <ul id="primary-nav" className={`${styles.list} ${isOpen ? styles.open : ""}`}>
+          {LINKS.map(({ href, label }) => (
+            <li key={href}>
+              <Link href={href} onClick={close}>
+                {label}
+              </Link>
+            </li>
+          ))}
         </ul>
       </nav>
     </header>
