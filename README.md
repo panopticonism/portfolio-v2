@@ -7,7 +7,7 @@ Notion ──> lib/ (fetch + map to slim types) ───────┼─> /bl
                                                    └─> /sitemap.xml
 ```
 
-- **Content lives in Notion.** One parent page (`NOTION_PAGE_ID`) holds three pages: `Frontpage` (the homepage code snippets), `Blog` and `Projects` (a database each). The site finds them by name, so renaming them breaks the lookup. Posts go live when their status is `Done`, projects when `Published` is ticked.
+- **Content lives in Notion.** One parent page (`NOTION_PAGE_ID`) holds three pages: `Frontpage` (the homepage code snippets), `Blog` and `Projects` (a database each). The site finds them by name, so renaming them breaks the lookup. Posts go live when their status is `Done`, projects when `Published` is ticked. Ticking `Featured` as well shows a project large, above the rest.
 - **Everything is static with incremental regeneration.** Pages are built ahead of time and regenerated in the background at most once a minute (`revalidate: 60`). Visitors never wait on Notion, and edits still show up within about a minute.
 - **Only what the page renders is sent to the browser.** `lib/notion.ts` maps the raw API responses to small types (`Project`, `PostSummary`) before they become page props.
 - **Uploaded images get a permanent address.** Notion's own file links expire after an hour, which breaks them on cached pages. Pages link to `/api/notion-image` instead, which resizes the image to WebP and is cached at the edge. It only serves images from published content.
