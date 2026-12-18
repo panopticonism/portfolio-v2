@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import React from 'react';
 import styles from "./Entries.module.css";
+import { imageAtWidth } from 'lib/images';
 import type { PostSummary } from 'lib/posts';
 
 const colors: Record<string, string> = {
@@ -25,7 +26,7 @@ export const Entries = ({ posts }: { posts: PostSummary[] }) => {
                         <span className={styles.icon}>
                             {post.icon.type === "emoji"
                                 ? post.icon.emoji
-                                : <img src={post.icon.url} alt="" width={30} height={30} />}
+                                : <img src={imageAtWidth(post.icon.url, 64)} alt="" width={30} height={30} />}
                         </span>
                     )}
                     <h2>{post.title}</h2>

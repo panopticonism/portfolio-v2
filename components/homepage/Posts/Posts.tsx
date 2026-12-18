@@ -1,7 +1,7 @@
 import styles from "./Posts.module.css";
 import Post from "./Post/Post";
 import { forwardRef } from "react";
-import type { Project } from "lib/contentful";
+import type { Project } from "lib/projects";
 
 const Posts = forwardRef<HTMLElement, { projects: Project[] }>(
   ({ projects }, ref) => {

@@ -1,15 +1,17 @@
 ## Architecture
 
 ```
-Notion ──────┐                                    ┌─> /            (homepage)
-             ├─> lib/ (fetch + map to slim types) ─┼─> /blog        (post list)
-Contentful ──┘        at build/revalidate time     ├─> /blog/[slug] (post)
-                                                    └─> /sitemap.xml
+                                                   ┌─> /            (homepage)
+Notion ──> lib/ (fetch + map to slim types) ───────┼─> /blog        (post list)
+             at build/revalidate time              ├─> /blog/[slug] (post)
+                                                   └─> /sitemap.xml
 ```
 
-- **Content lives in two CMSs.** Contentful holds the projects. Notion holds the writing: the homepage code snippets and the blog. Notion is where the posts get drafted anyway, so publishing a post is just a matter of setting its status to `Done`.
-- **Everything is static with incremental regeneration.** Pages are built ahead of time and regenerated in the background at most once a minute (`revalidate: 60`). Visitors never wait on a CMS, and edits still show up within about a minute.
-- **Only what the page renders is sent to the browser.** `lib/contentful.ts` and `lib/notion.ts` map the raw API responses to small types (`Project`, `PostSummary`) before they become page props.
+- **Content lives in Notion.** One parent page (`NOTION_PAGE_ID`) holds three pages: `Frontpage` (the homepage code snippets), `Blog` and `Projects` (a database each). The site finds them by name, so renaming them breaks the lookup. Posts go live when their status is `Done`, projects when `Published` is ticked.
+- **Everything is static with incremental regeneration.** Pages are built ahead of time and regenerated in the background at most once a minute (`revalidate: 60`). Visitors never wait on Notion, and edits still show up within about a minute.
+- **Only what the page renders is sent to the browser.** `lib/notion.ts` maps the raw API responses to small types (`Project`, `PostSummary`) before they become page props.
+- **Uploaded images get a permanent address.** Notion's own file links expire after an hour, which breaks them on cached pages. Pages link to `/api/notion-image` instead, which resizes the image to WebP and is cached at the edge. It only serves images from published content.
+- **Tool icons are matched by name.** A tool tagged in Notion gets its icon from `lib/site.ts` or `lib/tools.ts`; one without an icon shows as text.
 - **Code is highlighted at build time.** Code blocks are rendered with [Shiki](https://shiki.style) during data fetching (`lib/highlightCode.ts`), so no highlighting JavaScript ships to the browser.
 
 ## Development
@@ -18,9 +20,7 @@ Contentful ──┘        at build/revalidate time     ├─> /blog/[slug] (p
 
    ```
    NOTION_API_KEY=
-   NOTION_BLOG_ID=
-   NOTION_FRONTPAGE_ID=
-   CONTENTFUL_ACCESS_TOKEN=
+   NOTION_PAGE_ID=
    ```
 
 2. Install and run:

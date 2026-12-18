@@ -7,8 +7,8 @@ import ProjectsCTA from "components/ProjectsCTA/ProjectsCTA";
 import { Introduction, Steps, Posts, Tech } from "components/homepage";
 import { ThemeSwitch } from "components/ThemeSwitch/ThemeSwitch";
 import Seo from "components/Seo/Seo";
-import { getProjects, type Project } from "lib/contentful";
-import { getFrontpageBlocks, type FrontpageCodeBlock } from "lib/notion";
+import { getFrontpageBlocks, getProjects, type FrontpageCodeBlock } from "lib/notion";
+import type { Project } from "lib/projects";
 
 type HomeProps = {
   projects: Project[];
@@ -40,7 +40,7 @@ const Home: NextPage<HomeProps> = ({ projects, frontpageBlocks }) => {
 };
 
 // Built statically and refreshed in the background at most once a minute, so
-// visitors get a cached page instead of waiting on Notion and Contentful.
+// visitors get a cached page instead of waiting on Notion.
 export const getStaticProps: GetStaticProps<HomeProps> = async () => {
   const [frontpageBlocks, projects] = await Promise.all([
     getFrontpageBlocks(),
