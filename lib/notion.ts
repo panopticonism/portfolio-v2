@@ -126,7 +126,7 @@ export const getFrontpageBlocks = async (): Promise<FrontpageCodeBlock[]> => {
 
   return Promise.all(
     codeBlocks.map(async (block) => {
-      const content = plainText(block.code.rich_text);
+      const content = plainText(block.code.rich_text).trim();
       return {
         id: block.id,
         content,
@@ -136,9 +136,9 @@ export const getFrontpageBlocks = async (): Promise<FrontpageCodeBlock[]> => {
   );
 };
 
-const isPublishedProject = (page: PageObjectResponse) => {
-  const published = page.properties.Published;
-  return published?.type === "checkbox" && published.checkbox;
+const isTicked = (page: PageObjectResponse, name: string) => {
+  const property = page.properties[name];
+  return property?.type === "checkbox" && property.checkbox;
 };
 
 const projectImage = (page: PageObjectResponse) => {
@@ -166,6 +166,7 @@ const toProject = (page: PageObjectResponse): Project => {
   return {
     id: page.id,
     title: Name?.type === "title" ? plainText(Name.title) : "",
+    featured: isTicked(page, "Featured"),
     description:
       Description?.type === "rich_text" ? plainText(Description.rich_text) : "",
     imageUrl,
@@ -207,7 +208,7 @@ export const getImageLink = async (
 ): Promise<string | null> => {
   if (kind === "project") {
     const page = await getPage(id, await getProjectsId());
-    if (!page || !isPublishedProject(page)) return null;
+    if (!page || !isTicked(page, "Published")) return null;
     const image = projectImage(page);
     return image && "file" in image ? image.file.url : null;
   }

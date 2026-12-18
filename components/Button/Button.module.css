@@ -1,0 +1,67 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--primary-colour);
+  font-family: var(--buttons-font);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  /* An offset block behind the button, like the ones behind the projects. */
+  --offset: 5px;
+  --block-colour: var(--accent-colour);
+  box-shadow: var(--offset) var(--offset) 0 var(--block-colour);
+  transition: transform var(--duration-fast) var(--easing-standard),
+    box-shadow var(--duration-fast) var(--easing-standard),
+    background-color var(--duration-base) var(--easing-standard),
+    border-color var(--duration-base) var(--easing-standard),
+    color var(--duration-base) var(--easing-standard);
+}
+
+.primary,
+.outline:hover:not(:disabled) {
+  background: var(--primary-colour);
+  color: var(--background-colour);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--primary-colour-hover);
+  border-color: var(--primary-colour-hover);
+}
+
+.outline {
+  --block-colour: var(--box-border-colour);
+}
+
+/* Hovering presses the button onto its block. */
+.button:hover:not(:disabled) {
+  box-shadow: 0 0 0 var(--block-colour);
+  transform: translate(var(--offset), var(--offset));
+}
+
+/* Still covers where the button was, so it doesn't flicker at the edges. */
+.button:hover:not(:disabled)::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--offset) - 1px) 0 0 calc(-1 * var(--offset) - 1px);
+}
+
+.button:focus-visible:not(:disabled) {
+  box-shadow: var(--focus-ring);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:hover:not(:disabled) {
+    transform: none;
+  }
+}

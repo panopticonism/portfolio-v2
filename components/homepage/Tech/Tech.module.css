@@ -1,44 +1,22 @@
 .list {
-  list-style: none;
-  padding: 0;
-  margin: 0 auto;
-  max-width: 900px;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-4) var(--space-5);
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.skill {
-  color: var(--text-colour);
+.list li {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  transition: transform var(--duration-fast) var(--easing-standard);
 }
 
-.skill:hover {
-  transform: translateX(4px);
-}
-
-.skill img,
-.skill svg {
+.list img,
+.list svg {
+  flex-shrink: 0;
   width: 24px;
   height: 24px;
   object-fit: contain;
-  flex-shrink: 0;
-}
-
-.skill p {
-  margin: 0;
-  font-family: var(--secondary-font);
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text-colour);
-  line-height: 1;
-}
-
-@media (min-width: 700px) {
-  .list {
-    grid-template-columns: repeat(4, 1fr);
-  }
 }

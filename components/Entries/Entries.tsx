@@ -1,47 +1,33 @@
-import Link from 'next/link';
-import React from 'react';
+import Link from "next/link";
+import { imageAtWidth } from "lib/images";
+import { formatDate, type PostSummary } from "lib/posts";
 import styles from "./Entries.module.css";
-import { imageAtWidth } from 'lib/images';
-import type { PostSummary } from 'lib/posts';
 
-const colors: Record<string, string> = {
-    "JavaScript": "#c2b13f",
-    "TypeScript": "#007acc",
-    "React": "#57c4e1",
-    "Frontend": "#007d55",
-    "Material UI": "rgb(0, 127, 255)",
-    "GIT": "#F1502F",
-    "Tools": "#795695",
-    "Resources": "#fc9d09",
-    "Testing": "#FF7F50",
-    "Jest": "#944059"
-}
-
-export const Entries = ({ posts }: { posts: PostSummary[] }) => {
-    return (
-        <main className={styles.entries}>
-            {posts.map((post) =>
-                <article key={post.id}>
-                    {post.icon && (
-                        <span className={styles.icon}>
-                            {post.icon.type === "emoji"
-                                ? post.icon.emoji
-                                : <img src={imageAtWidth(post.icon.url, 64)} alt="" width={30} height={30} />}
-                        </span>
-                    )}
-                    <h2>{post.title}</h2>
-                    {post.tags.length > 0 && <ul>{post.tags.map((tag) =>
-                        <li key={tag.id} style={{ background: colors[tag.name] }}>{tag.name}</li>)}</ul>}
-                    <p>{post.summary}</p>
-                    <Link href={`/blog/${post.slug}`}>
-                        <div className={styles.learn_more}>
-                            <div className={styles.projects_button}>
-                                <span>Read article →</span>
-                            </div>
-                        </div>
-                    </Link>
-                </article>
+export const Entries = ({ posts }: { posts: PostSummary[] }) => (
+  <ul className={styles.entries}>
+    {posts.map(({ id, slug, title, summary, tags, icon, date }) => (
+      <li key={id} className={styles.entry}>
+        <span className={styles.icon} aria-hidden="true">
+          {icon?.type === "emoji" && icon.emoji}
+          {icon?.type === "image" && (
+            <img src={imageAtWidth(icon.url, 64)} alt="" width={28} height={28} />
+          )}
+        </span>
+        <div>
+          <h2 className={styles.title}>
+            <Link href={`/blog/${slug}`}>{title}</Link>
+          </h2>
+          {summary && <p className={styles.summary}>{summary}</p>}
+          <p className={styles.meta}>
+            <time dateTime={date}>{formatDate(date)}</time>
+            {tags.length > 0 && (
+              <span className={styles.tags}>
+                {tags.map(({ name }) => name).join(" · ")}
+              </span>
             )}
-        </main>
-    )
-}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ul>
+);

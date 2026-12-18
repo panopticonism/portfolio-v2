@@ -34,7 +34,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const upload = await fetch(link);
     if (!upload.ok) throw new Error(`Notion file responded ${upload.status}`);
 
-    const image = await sharp(Buffer.from(await upload.arrayBuffer()), { animated: true })
+    const original = sharp(Buffer.from(await upload.arrayBuffer()), { animated: true });
+    const { hasAlpha, pages = 1 } = await original.metadata();
+    // Empty space around a cut-out would push it out of line with the other projects.
+    if (kind === "project" && hasAlpha && pages === 1) {
+      original.trim({ background: "#00000000" });
+    }
+
+    const image = await original
       .resize({ width, withoutEnlargement: true })
       .webp({ quality: 75 })
       .toBuffer();

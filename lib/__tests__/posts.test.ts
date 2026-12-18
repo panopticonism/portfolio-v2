@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assignSlugs, isSameNotionId, slugify, sortByNewest } from "../posts";
+import { assignSlugs, formatDate, isSameNotionId, slugify, sortByNewest } from "../posts";
 
 describe("slugify", () => {
   it("lowercases and hyphenates titles", () => {
@@ -13,6 +13,13 @@ describe("slugify", () => {
 
   it("strips accents and apostrophes", () => {
     expect(slugify("Marizé's shop")).toBe("marizes-shop");
+  });
+});
+
+describe("formatDate", () => {
+  it("handles Notion's plain dates and full timestamps", () => {
+    expect(formatDate("2023-09-08")).toBe("8 September 2023");
+    expect(formatDate("2023-01-10T10:36:00.000Z")).toBe("10 January 2023");
   });
 });
 

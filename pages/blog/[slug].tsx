@@ -1,15 +1,12 @@
-import Footer from "components/Footer/Footer";
-import Header from "components/Header/Header";
+import Layout from "components/Layout/Layout";
 import { renderBlocks } from "components/Notion/Blocks";
 import { GetStaticPaths, GetStaticProps } from "next";
 import styles from "./Post.module.css";
-import { ThemeSwitch } from "components/ThemeSwitch/ThemeSwitch";
-import { Socials } from "components";
 import Seo from "components/Seo/Seo";
 import { highlightNotionBlocks } from "lib/highlightCode";
 import { withPermanentImages } from "lib/images";
 import { getPublishedPosts, notionClient } from "lib/notion";
-import { isSameNotionId, type PostSummary } from "lib/posts";
+import { formatDate, isSameNotionId, type PostSummary } from "lib/posts";
 
 type PostProps = {
   post: PostSummary;
@@ -18,24 +15,29 @@ type PostProps = {
 
 export default function Post({ post, blocks }: PostProps) {
   return (
-    <div className="common">
+    <Layout>
       <Seo
         title={post.title}
         description={post.summary}
         path={`/blog/${post.slug}`}
         type="article"
+        date={post.date}
       />
-      <Header />
-      <article className={styles.container}>
+      <article className={styles.article}>
         <h1>{post.title}</h1>
-        <section className={styles.articleSection}>
-          {renderBlocks(blocks)}
-        </section>
-        {post.previewUrl && <Socials isBlog url={post.previewUrl} />}
+        <p className={styles.date}>
+          <time dateTime={post.date}>{formatDate(post.date)}</time>
+        </p>
+        {renderBlocks(blocks)}
+        {post.previewUrl && (
+          <p className={styles.source}>
+            <a href={post.previewUrl} target="_blank" rel="noreferrer">
+              View the source on CodeSandbox
+            </a>
+          </p>
+        )}
       </article>
-      <Footer />
-      <ThemeSwitch />
-    </div>
+    </Layout>
   );
 }
 

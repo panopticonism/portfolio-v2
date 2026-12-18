@@ -1,5 +1,6 @@
 import { MCP } from "components/icons/MCP";
 import { Rust } from "components/icons/Rust";
+import { Vercel } from "components/icons/Vercel";
 import { SKILLS, type Skill } from "./site";
 
 // Icons for project tools that aren't in the homepage tech stack.
@@ -15,7 +16,7 @@ const PROJECT_TOOLS: Skill[] = [
   { title: "Svelte", icon: "/skills/svelte.webp" },
   { title: "Swift", icon: "/skills/swift.svg" },
   { title: "SwiftUI", icon: "/skills/swift.svg" },
-  { title: "Vercel", icon: "/skills/vercel.svg" },
+  { title: "Vercel", icon: Vercel },
   { title: "Vite", icon: "/skills/vite.svg" },
   { title: "VS Code API", icon: "/skills/vscode.svg" },
 ];

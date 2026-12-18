@@ -1,0 +1,31 @@
+.section {
+  padding: var(--space-7) 0;
+  scroll-margin-top: var(--space-4);
+}
+
+.title {
+  margin: 0 0 var(--space-6);
+  font-family: var(--primary-font);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.title::first-letter {
+  text-decoration: underline;
+  text-decoration-color: var(--primary-colour);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+@media (min-width: 900px) {
+  .section {
+    padding: var(--space-8) 0;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+}

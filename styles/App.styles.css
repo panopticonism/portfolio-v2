@@ -1,26 +1,25 @@
-html,
-body {
-  padding: 0;
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
-    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+* {
+  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background-colour);
+  color: var(--text-colour);
+  font-family: var(--secondary-font);
   font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-}
-
-* {
-  box-sizing: border-box;
 }
 
 :root {
@@ -36,32 +35,23 @@ a {
 
   --duration-fast: 150ms;
   --duration-base: 220ms;
-  --duration-slow: 400ms;
   --easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --easing-emphasized: cubic-bezier(0.3, 0, 0, 1);
 
-  --spacing-area-pd-m: var(--space-6);
-  --spacing-area-pd-t: var(--space-9) var(--space-9);
-  --spacing-area-pd-d: var(--space-9) 0;
+  --page-width: 1200px;
+  --gutter: var(--space-5);
+
+  /* Two-column layouts split 7/5 on a 12-column grid, so the second column
+     starts at the same line in every section. */
+  --column-gap: var(--space-6);
+  --wide-column: calc((100% - 11 * var(--column-gap)) / 12 * 7 + 6 * var(--column-gap));
+  --columns: var(--wide-column) 1fr;
 
   --text-colour-w-dark-box: #fff;
-  --text-colour-w-light-box: #000;
-
-  --label-size: 13px;
-
-  --h1-font-size-desktop: 36px;
-  --h1-font-size-tablet: 32px;
-  --h1-font-size-mobile: 28px;
-
-  --h2-font-size-tablet: 26px;
-  --h2-font-size-mobile: 20px;
+  --accent-colour: #f0b45f;
 
   /* --primary-font, --secondary-font and --buttons-font are set in
      pages/_app.tsx, where next/font loads the font files. */
-
-  --basic: purple;
-  --professional: #ff641a;
-  --premium: darkcyan;
 }
 
 /* Dark is the default, so the page is styled even before the theme script runs. */
@@ -69,115 +59,60 @@ a {
 .theme-dark {
   color-scheme: dark;
   --background-colour: #0a192f;
-  --background-colour-accent: #0a192f;
+  --image-backdrop: #0d1e38;
   --text-colour: #e6edf7;
   --text-colour-muted: #9aa6bb;
   --primary-colour: #00c6bd;
   --primary-colour-hover: #1ad8cf;
-  --yellow-colour: #f6be3b;
   --green-colour: #006f52;
-  --grey-colour: #a5abbd;
   --box-colour: #142540;
   --box-border-colour: #1f3360;
-  --floating-box-colour: transparent;
   --surface-elevated: #142540;
   --input-bg: rgba(255, 255, 255, 0.02);
-  --input-border: #2a3d63;
+  --input-border: #5a7099;
+  --error-colour: #ff9d94;
   --divider: rgba(255, 255, 255, 0.08);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.2);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45), 0 4px 10px rgba(0, 0, 0, 0.25);
 
   --focus-ring: 0 0 0 2px var(--background-colour), 0 0 0 4px var(--primary-colour);
-
-  --black: #000;
 }
 
 .theme-light {
   color-scheme: light;
   --background-colour: #f7f7f7;
-  --background-colour-accent: #e8eef2;
+  --image-backdrop: #e8eef2;
   --text-colour: #0a192f;
   --text-colour-muted: #4a5568;
-  --primary-colour: #00857f;
-  --primary-colour-hover: #009a93;
-  --yellow-colour: #f6be3b;
+  --primary-colour: #00766f;
+  --primary-colour-hover: #005f5a;
   --green-colour: #006f52;
-  --grey-colour: #6b7280;
   --box-colour: #192d4f;
   --box-border-colour: #d6dee8;
-  --floating-box-colour: #192d4f;
   --surface-elevated: #ffffff;
   --input-bg: #ffffff;
-  --input-border: #cbd5e1;
+  --input-border: #7d8a9a;
+  --error-colour: #b3261e;
   --divider: rgba(10, 25, 47, 0.08);
 
   --shadow-sm: 0 1px 2px rgba(10, 25, 47, 0.06);
-  --shadow-md: 0 4px 12px rgba(10, 25, 47, 0.08), 0 1px 3px rgba(10, 25, 47, 0.04);
-  --shadow-lg: 0 12px 28px rgba(10, 25, 47, 0.12), 0 4px 10px rgba(10, 25, 47, 0.06);
 
   --focus-ring: 0 0 0 2px var(--background-colour), 0 0 0 4px var(--primary-colour);
 }
 
-.common {
-  font-family: var(--secondary-font);
-  color: var(--text-colour);
-  background: var(--background-colour);
-}
-
-.common main section,
-.common>section {
-  padding: var(--spacing-area-pd-m);
-}
-
-body {
-  margin: 0;
-  background: var(--background-colour);
-}
-
-ul {
-  padding-left: var(--space-4);
-}
-
-main {
-  max-width: 1200px;
-  margin: auto;
-}
-
+/* Page titles. Section titles live in components/Section. */
 h1 {
-  text-transform: uppercase;
+  margin: var(--space-6) 0;
   font-family: var(--primary-font);
-  font-size: var(--h1-font-size-mobile);
-  max-width: min-content;
-  margin: auto auto var(--space-6);
-  text-align: center;
+  font-size: clamp(26px, 5vw, 40px);
+  line-height: 1.2;
   letter-spacing: 0.02em;
-}
-
-h1::first-letter {
-  text-decoration: underline;
-  text-decoration-color: var(--primary-colour);
-  text-underline-offset: 6px;
-  text-decoration-thickness: 2px;
-}
-
-h2 {
-  font-size: var(--h2-font-size-mobile);
-  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
 }
 
 p {
   margin: var(--space-2) 0;
-  line-height: 1.65;
-}
-
-.grid_2 {
-  display: grid;
-  grid-template-columns: auto;
-  justify-content: center;
-  align-items: center;
-  grid-gap: var(--space-4);
 }
 
 button {
@@ -201,7 +136,8 @@ textarea:focus-visible,
 select:focus-visible,
 [role="button"]:focus-visible,
 [tabindex]:focus-visible {
-  outline: none;
+  /* Transparent, but drawn in Windows high contrast mode, where shadows aren't. */
+  outline: 2px solid transparent;
   box-shadow: var(--focus-ring);
   transition: box-shadow var(--duration-fast) var(--easing-standard);
 }
@@ -211,33 +147,8 @@ select:focus-visible,
   color: var(--background-colour);
 }
 
-@media (min-width: 600px) {
-  h1 {
-    font-size: var(--h1-font-size-tablet);
-  }
-  h2 {
-    font-size: var(--h2-font-size-tablet);
-  }
-}
-
-@media (min-width: 900px) {
-  h1 {
-    font-size: var(--h1-font-size-desktop);
-  }
-
-  .common main section,
-  .common>section {
-    padding: var(--spacing-area-pd-t);
-  }
-}
-
-@media (min-width: 1200px) {
-  h1 {
-    max-width: fit-content;
-  }
-
-  .grid_2 {
-    grid-template-columns: repeat(auto-fill, 480px);
-    justify-content: space-between;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

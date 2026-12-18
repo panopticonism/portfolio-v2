@@ -1,33 +1,19 @@
-import styles from "./Tech.module.css";
+import Section from "components/Section/Section";
+import SkillIcon from "components/SkillIcon/SkillIcon";
 import { SKILLS } from "lib/site";
+import styles from "./Tech.module.css";
 
-const Tech = () => {
-  return (
-    <section className={styles.tech} aria-label="Tech stack">
-      <h1>Tech Stack</h1>
-
-      <ul className={styles.list}>
-        {SKILLS.map((skill) => (
-          <li key={skill.title} className={styles.skill}>
-            {typeof skill.icon === "string" ? (
-              <img
-                src={skill.icon}
-                alt=""
-                aria-hidden="true"
-                width={24}
-                height={24}
-                loading="lazy"
-                decoding="async"
-              />
-            ) : (
-              <skill.icon width={24} height={24} />
-            )}
-            <p>{skill.title}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-};
+const Tech = () => (
+  <Section title="Tech stack">
+    <ul className={styles.list}>
+      {SKILLS.map(({ title, icon }) => (
+        <li key={title}>
+          <SkillIcon icon={icon} size={24} />
+          {title}
+        </li>
+      ))}
+    </ul>
+  </Section>
+);
 
 export default Tech;

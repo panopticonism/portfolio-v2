@@ -4,15 +4,15 @@ import { CircleCI } from "components/icons/CircleCI";
 import type { IconProps } from "components/icons/types";
 
 export const SITE_URL = "https://mal.fyi";
-export const SITE_NAME = "MAL";
-export const DEFAULT_TITLE = "MAL — Software Engineer";
-
 export const AUTHOR_NAME = "Maria J. Almeida";
+export const DEFAULT_TITLE = `${AUTHOR_NAME} — Software Engineer`;
+
 export const PITCH =
   "Engineer with a designer's eye: I care about what we build as much as how we build it.";
 
 export const DEFAULT_DESCRIPTION = `${AUTHOR_NAME}, software engineer with a designer's eye. Cares about what gets built as much as how it's built.`;
-export const DEFAULT_OG_IMAGE = "/illustrated-self.png";
+/** Shown when a page is shared. 1200 x 630 px, the size LinkedIn and others expect. */
+export const SHARE_IMAGE = "/share-image.png";
 
 export type Skill = {
   title: string;

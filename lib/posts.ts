@@ -29,6 +29,15 @@ export const slugify = (title: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 
+/** "2023-09-08" -> "8 September 2023". In UTC, so server and browser agree. */
+export const formatDate = (date: string) =>
+  new Date(date).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
 /** Newest first. Returns a new array; the input is left untouched. */
 export const sortByNewest = <T extends { date: string }>(posts: T[]): T[] =>
   [...posts].sort(

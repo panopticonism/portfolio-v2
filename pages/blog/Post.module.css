@@ -1,16 +1,25 @@
-.container {
-    max-width: 1200px;
-    margin: auto;
+.article {
+  max-width: 760px;
+  margin: 0 auto;
 }
 
-.articleSection {
-    max-width: 760px;
-    margin: auto;
-    padding: 0 var(--space-6) var(--space-9);
+.article h1 {
+  margin-bottom: var(--space-3);
 }
 
-.articleSection p {
-    color: var(--text-colour);
-    font-size: 17px;
-    line-height: 1.75;
+.article p {
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.article .date {
+  margin: 0 0 var(--space-5);
+  font-family: var(--buttons-font);
+  font-size: 15px;
+  color: var(--text-colour-muted);
+}
+
+.source a {
+  border-bottom: 1px solid var(--primary-colour);
+  font-weight: 700;
 }
