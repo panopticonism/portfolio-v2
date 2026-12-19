@@ -11,6 +11,13 @@ export const PITCH =
   "Engineer with a designer's eye: I care about what we build as much as how we build it.";
 
 export const DEFAULT_DESCRIPTION = `${AUTHOR_NAME}, software engineer with a designer's eye. Cares about what gets built as much as how it's built.`;
+/** Shown as icons in the intro and footer, and tell search engines which profiles are yours. */
+export const PROFILE_URLS = {
+  github: "https://github.com/panopticonism",
+  linkedin: "https://www.linkedin.com/in/mariajalmeida/",
+  behance: "https://www.behance.net/panopticonism",
+};
+
 /** Shown when a page is shared. 1200 x 630 px, the size LinkedIn and others expect. */
 export const SHARE_IMAGE = "/share-image.png";
 

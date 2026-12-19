@@ -1,10 +1,11 @@
 import { icons } from "components/icons";
+import { PROFILE_URLS } from "lib/site";
 import styles from "./Socials.module.css";
 
 const PROFILES = [
-  { name: "GitHub", url: "https://github.com/PANOPTICONISM", Icon: icons.GitHubIcon },
-  { name: "LinkedIn", url: "https://www.linkedin.com/in/mariajalmeida/", Icon: icons.LinkedInIcon },
-  { name: "Behance", url: "https://www.behance.net/panopticonism", Icon: icons.BehanceIcon },
+  { name: "GitHub", url: PROFILE_URLS.github, Icon: icons.GitHubIcon },
+  { name: "LinkedIn", url: PROFILE_URLS.linkedin, Icon: icons.LinkedInIcon },
+  { name: "Behance", url: PROFILE_URLS.behance, Icon: icons.BehanceIcon },
 ];
 
 const Socials = () => (
