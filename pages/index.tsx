@@ -2,6 +2,7 @@ import type { GetStaticProps, NextPage } from "next";
 import { Approach, EarlierWork, Introduction, Projects, Tech } from "components/homepage";
 import Layout from "components/Layout/Layout";
 import Seo from "components/Seo/Seo";
+import StructuredData from "components/Seo/StructuredData";
 import { getFrontpageBlocks, getProjects, type FrontpageCodeBlock } from "lib/notion";
 import type { Project } from "lib/projects";
 
@@ -13,6 +14,7 @@ type HomeProps = {
 const Home: NextPage<HomeProps> = ({ projects, frontpageBlocks }) => (
   <Layout>
     <Seo path="/" />
+    <StructuredData />
     <Introduction blocks={frontpageBlocks} />
     <Projects projects={projects} />
     <Approach />
