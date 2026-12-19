@@ -24,7 +24,7 @@ function MyApp({ Component, pageProps }: AppProps) {
       `}</style>
       <Head>
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
-        <link rel="icon" sizes="10" href="/logo.svg" />
+        <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
       </Head>
       <ThemeProvider>
         <Component {...pageProps} />
