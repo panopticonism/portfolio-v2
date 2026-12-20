@@ -5,7 +5,9 @@ const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 
 if (key) {
   posthog.init(key, {
-    api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+    // Sent through this site (see next.config.js) so ad blockers don't drop it.
+    api_host: "/lantern",
+    ui_host: "https://eu.posthog.com",
     defaults: "2026-01-30",
     persistence: "memory",
     disable_session_recording: true,
