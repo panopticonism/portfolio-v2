@@ -15,7 +15,6 @@ const EarlierWork = ({ projects }: { projects: Project[] }) => {
           <div className={styles.thumbnail}>
             <ProjectImage
               project={project}
-              widths={[400, 800, 1200]}
               sizes="(min-width: 900px) 280px, (min-width: 600px) 240px, calc(100vw - 48px)"
             />
           </div>

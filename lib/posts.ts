@@ -1,6 +1,8 @@
+import type { SiteImage } from "./images";
+
 export type PostIcon =
   | { type: "emoji"; emoji: string }
-  | { type: "image"; url: string }
+  | { type: "image"; image: SiteImage }
   | null;
 
 export type PostTag = {

@@ -10,7 +10,7 @@ export const Entries = ({ posts }: { posts: PostSummary[] }) => (
         <span className={styles.icon} aria-hidden="true">
           {icon?.type === "emoji" && icon.emoji}
           {icon?.type === "image" && (
-            <img src={imageAtWidth(icon.url, 64)} alt="" width={28} height={28} />
+            <img src={imageAtWidth(icon.image, 64)} alt="" width={28} height={28} />
           )}
         </span>
         <div>

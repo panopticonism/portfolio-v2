@@ -11,7 +11,6 @@ const FeaturedProject = ({ project }: { project: Project }) => (
     <div className={styles.stage}>
       <ProjectImage
         project={project}
-        widths={[800, 1200, 1600]}
         sizes="(min-width: 1200px) 620px, (min-width: 900px) 54vw, calc(100vw - 64px)"
       />
     </div>

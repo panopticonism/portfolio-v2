@@ -1,7 +1,7 @@
 import { Client, isFullBlock, isFullPage } from "@notionhq/client";
 import type { PageObjectResponse } from "@notionhq/client/build/src/api-endpoints";
 import { highlightCode } from "./highlightCode";
-import { notionImage, type ImageKind } from "./images";
+import { hostedImage, type ImageKind } from "./images";
 import {
   assignSlugs,
   isSameNotionId,
@@ -10,6 +10,7 @@ import {
   type PostSummary,
 } from "./posts";
 import type { Project } from "./projects";
+import { storedImage } from "./storedImages";
 
 export const notionClient = new Client({ auth: process.env.NOTION_API_KEY });
 
@@ -75,20 +76,23 @@ const isPublished = (page: PageObjectResponse) => {
   return status?.type === "status" && status.status?.name === PUBLISHED_STATUS;
 };
 
-const toIcon = ({ id, icon, last_edited_time }: PageObjectResponse): PostIcon => {
+const toIcon = async ({ id, icon, last_edited_time }: PageObjectResponse): Promise<PostIcon> => {
   switch (icon?.type) {
     case "emoji":
       return { type: "emoji", emoji: icon.emoji };
     case "external":
-      return { type: "image", url: icon.external.url };
+      return { type: "image", image: hostedImage(icon.external.url) };
     case "file":
-      return { type: "image", url: notionImage("post-icon", id, last_edited_time) };
+      return {
+        type: "image",
+        image: await storedImage("post-icon", id, last_edited_time, icon.file.url),
+      };
     default:
       return null;
   }
 };
 
-const toPost = (page: PageObjectResponse): Omit<PostSummary, "slug"> => {
+const toPost = async (page: PageObjectResponse): Promise<Omit<PostSummary, "slug">> => {
   const { Name, Summary, Tags, Date: date, Preview } = page.properties;
 
   return {
@@ -99,7 +103,7 @@ const toPost = (page: PageObjectResponse): Omit<PostSummary, "slug"> => {
       Tags?.type === "multi_select"
         ? Tags.multi_select.map(({ id, name }) => ({ id, name }))
         : [],
-    icon: toIcon(page),
+    icon: await toIcon(page),
     date: (date?.type === "date" && date.date?.start) || page.created_time,
     previewUrl: Preview?.type === "url" ? Preview.url : null,
   };
@@ -111,10 +115,9 @@ export const getPublishedPosts = async (): Promise<PostSummary[]> => {
     database_id: await getBlogId(),
   });
 
-  const posts = response.results
-    .filter(isFullPage)
-    .filter(isPublished)
-    .map(toPost);
+  const posts = await Promise.all(
+    response.results.filter(isFullPage).filter(isPublished).map(toPost),
+  );
 
   return assignSlugs(sortByNewest(posts));
 };
@@ -146,7 +149,7 @@ const projectImage = (page: PageObjectResponse) => {
   return image?.type === "files" ? image.files[0] : undefined;
 };
 
-const toProject = (page: PageObjectResponse): Project => {
+const toProject = async (page: PageObjectResponse): Promise<Project> => {
   const { Name, Description, Categories, Tools } = page.properties;
   const image = projectImage(page);
 
@@ -159,9 +162,11 @@ const toProject = (page: PageObjectResponse): Project => {
     return property?.type === "url" ? property.url : null;
   };
 
-  let imageUrl: string | null = null;
-  if (image && "external" in image) imageUrl = image.external.url;
-  else if (image) imageUrl = notionImage("project", page.id, page.last_edited_time);
+  let siteImage: Project["image"] = null;
+  if (image && "external" in image) siteImage = hostedImage(image.external.url);
+  else if (image) {
+    siteImage = await storedImage("project", page.id, page.last_edited_time, image.file.url);
+  }
 
   return {
     id: page.id,
@@ -169,7 +174,7 @@ const toProject = (page: PageObjectResponse): Project => {
     featured: isTicked(page, "Featured"),
     description:
       Description?.type === "rich_text" ? plainText(Description.rich_text) : "",
-    imageUrl,
+    image: siteImage,
     categories: names(Categories),
     tools: names(Tools),
     behance: url("Behance"),
@@ -186,7 +191,7 @@ export const getProjects = async (): Promise<Project[]> => {
     sorts: [{ property: "Date", direction: "descending" }],
   });
 
-  return response.results.filter(isFullPage).map(toProject);
+  return Promise.all(response.results.filter(isFullPage).map(toProject));
 };
 
 const getPage = async (id: string, databaseId: string) => {

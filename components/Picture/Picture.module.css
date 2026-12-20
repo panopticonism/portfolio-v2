@@ -1,0 +1,20 @@
+.picture {
+  background-color: var(--image-backdrop);
+  transition: background-color var(--duration-base) var(--easing-standard);
+}
+
+.picture[data-loaded] {
+  background-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .picture[data-loaded] {
+    animation: appear var(--duration-base) var(--easing-standard);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0.4;
+  }
+}

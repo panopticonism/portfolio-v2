@@ -1,33 +1,47 @@
 import { describe, expect, it } from "vitest";
-import { imageAtWidth, imageSrcSet, notionImage, withPermanentImages } from "../images";
+import { hostedImage, imageAtWidth, imageSrcSet, notionImage, routeImage } from "../images";
+import { storedImage, withStoredImages } from "../storedImages";
 
 const editedAt = "2026-01-28T10:00:00.000Z";
-const uploaded = notionImage("project", "abc", editedAt);
+const route = notionImage("project", "abc", editedAt);
 const hosted = "https://example.com/a.png";
 
 describe("notionImage", () => {
   it("gets a new address when the page is edited", () => {
-    expect(uploaded).toBe(`/api/notion-image/project/abc?v=${Date.parse(editedAt)}`);
-    expect(notionImage("project", "abc", "2026-01-29T10:00:00.000Z")).not.toBe(uploaded);
+    expect(route).toBe(`/api/notion-image/project/abc?v=${Date.parse(editedAt)}`);
+    expect(notionImage("project", "abc", "2026-01-29T10:00:00.000Z")).not.toBe(route);
   });
 });
 
 describe("imageAtWidth and imageSrcSet", () => {
-  it("request resized versions of uploaded images", () => {
-    expect(imageAtWidth(uploaded, 800)).toBe(`${uploaded}&w=800`);
-    expect(imageSrcSet(uploaded, [400, 800])).toBe(
-      `${uploaded}&w=400 400w, ${uploaded}&w=800 800w`,
+  const image = routeImage("project", "abc", editedAt);
+
+  it("pick the narrowest version that is wide enough", () => {
+    expect(imageAtWidth(image, 800)).toBe(`${route}&w=800`);
+    expect(imageAtWidth(image, 500)).toBe(`${route}&w=800`);
+    expect(imageAtWidth(image, 4000)).toBe(`${route}&w=1600`);
+  });
+
+  it("list every version", () => {
+    expect(imageSrcSet(image)).toBe(
+      [400, 800, 1200, 1600].map((width) => `${route}&w=${width} ${width}w`).join(", "),
     );
   });
 
   it("leave images hosted elsewhere untouched", () => {
-    expect(imageAtWidth(hosted, 800)).toBe(hosted);
-    expect(imageSrcSet(hosted, [400, 800])).toBeUndefined();
+    expect(imageAtWidth(hostedImage(hosted), 800)).toBe(hosted);
+    expect(imageSrcSet(hostedImage(hosted))).toBeUndefined();
   });
 });
 
-describe("withPermanentImages", () => {
-  it("replaces expiring links and nothing else", () => {
+describe("without Vercel Blob", () => {
+  it("serves uploads through the image route", async () => {
+    expect(await storedImage("project", "abc", editedAt, "https://s3/x")).toEqual(
+      routeImage("project", "abc", editedAt),
+    );
+  });
+
+  it("replaces expiring links in posts and nothing else", async () => {
     const image = {
       id: "b1",
       type: "image",
@@ -37,13 +51,10 @@ describe("withPermanentImages", () => {
     const external = { id: "b2", type: "image", image: { type: "external", external: { url: hosted } } };
     const text = { id: "b3", type: "paragraph", paragraph: {} };
 
-    const result = withPermanentImages([image, external, text]);
+    const [stored, ...rest] = await withStoredImages([image, external, text]);
 
-    expect(result[0].image).toEqual({
-      type: "file",
-      caption: [],
-      file: { url: notionImage("post-image", "b1", editedAt) },
-    });
-    expect(result.slice(1)).toEqual([external, text]);
+    expect(stored.image.file.url).toBe(`${notionImage("post-image", "b1", editedAt)}&w=1600`);
+    expect(stored.image.stored).toEqual(routeImage("post-image", "b1", editedAt));
+    expect(rest).toEqual([external, text]);
   });
 });
