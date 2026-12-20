@@ -4,8 +4,8 @@ import { GetStaticPaths, GetStaticProps } from "next";
 import styles from "./Post.module.css";
 import Seo from "components/Seo/Seo";
 import { highlightNotionBlocks } from "lib/highlightCode";
-import { withPermanentImages } from "lib/images";
 import { getPublishedPosts, notionClient } from "lib/notion";
+import { withStoredImages } from "lib/storedImages";
 import { formatDate, isSameNotionId, type PostSummary } from "lib/posts";
 
 type PostProps = {
@@ -75,7 +75,7 @@ export const getStaticProps: GetStaticProps<PostProps, { slug: string }> = async
   return {
     props: {
       post,
-      blocks: await highlightNotionBlocks(withPermanentImages(blocks.results)),
+      blocks: await highlightNotionBlocks(await withStoredImages(blocks.results)),
     },
     revalidate: 60,
   };

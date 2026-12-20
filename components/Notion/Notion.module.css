@@ -138,3 +138,9 @@
 .figure {
     margin: var(--space-5) 0;
 }
+
+.figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+}

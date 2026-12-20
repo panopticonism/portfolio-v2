@@ -1,14 +1,29 @@
 /**
- * Notion signs the links to uploaded files and expires them after an hour, so
- * they can't be put on a page that stays cached for longer. Pages link to
- * /api/notion-image instead, which looks up a fresh link when it's needed.
+ * Notion's links to uploaded files expire after an hour, so pages use copies
+ * kept in Vercel Blob (lib/storedImages.ts), or /api/notion-image as a fallback.
  */
 export const IMAGE_KINDS = ["project", "post-icon", "post-image"] as const;
 export type ImageKind = (typeof IMAGE_KINDS)[number];
 
+export const KIND_WIDTHS: Record<ImageKind, number[]> = {
+  project: [400, 800, 1200, 1600],
+  "post-icon": [64],
+  "post-image": [800, 1600],
+};
+
 /** The only widths /api/notion-image will produce. */
 export const IMAGE_WIDTHS = [64, 400, 800, 1200, 1600];
 export const DEFAULT_IMAGE_WIDTH = 1600;
+
+export type ImageVariant = { width: number; url: string };
+
+export type SiteImage = {
+  /** Narrowest first. Width 0 means unknown (hosted elsewhere). */
+  variants: ImageVariant[];
+  width: number | null;
+  height: number | null;
+  colour: string | null;
+};
 
 const IMAGE_ROUTE = "/api/notion-image";
 
@@ -16,26 +31,29 @@ const IMAGE_ROUTE = "/api/notion-image";
 export const notionImage = (kind: ImageKind, id: string, editedAt: string) =>
   `${IMAGE_ROUTE}/${kind}/${id}?v=${Date.parse(editedAt)}`;
 
-/** Resized version of an uploaded image. Images hosted elsewhere pass through. */
-export const imageAtWidth = (url: string, width: number) =>
-  url.startsWith(IMAGE_ROUTE) ? `${url}&w=${width}` : url;
+export const routeImage = (kind: ImageKind, id: string, editedAt: string): SiteImage => ({
+  variants: KIND_WIDTHS[kind].map((width) => ({
+    width,
+    url: `${notionImage(kind, id, editedAt)}&w=${width}`,
+  })),
+  width: null,
+  height: null,
+  colour: null,
+});
 
-/** `srcset` with one variant per width; undefined when resizing isn't possible. */
-export const imageSrcSet = (url: string, widths: number[]) =>
-  url.startsWith(IMAGE_ROUTE)
-    ? widths.map((width) => `${imageAtWidth(url, width)} ${width}w`).join(", ")
+export const hostedImage = (url: string): SiteImage => ({
+  variants: [{ width: 0, url }],
+  width: null,
+  height: null,
+  colour: null,
+});
+
+export const imageAtWidth = (image: SiteImage, width: number) =>
+  (image.variants.find((variant) => variant.width >= width) ?? image.variants.at(-1))!.url;
+
+export const imageSrcSet = (image: SiteImage) => {
+  const sized = image.variants.filter((variant) => variant.width > 0);
+  return sized.length > 1
+    ? sized.map(({ width, url }) => `${url} ${width}w`).join(", ")
     : undefined;
-
-/** Swaps the expiring links in a post's image blocks for permanent ones. */
-export const withPermanentImages = (blocks: any[]): any[] =>
-  blocks.map((block) =>
-    block.type === "image" && block.image.type === "file"
-      ? {
-          ...block,
-          image: {
-            ...block.image,
-            file: { url: notionImage("post-image", block.id, block.last_edited_time) },
-          },
-        }
-      : block,
-  );
+};

@@ -1,6 +1,5 @@
 import { APIErrorCode, isNotionClientError } from "@notionhq/client";
 import type { NextApiRequest, NextApiResponse } from "next";
-import sharp from "sharp";
 import {
   DEFAULT_IMAGE_WIDTH,
   IMAGE_KINDS,
@@ -8,6 +7,7 @@ import {
   type ImageKind,
 } from "lib/images";
 import { getImageLink } from "lib/notion";
+import { openImage, toWebp } from "lib/resizeImage";
 
 const NOT_FOUND_CODES: string[] = [
   APIErrorCode.ObjectNotFound,
@@ -31,20 +31,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const link = await getImageLink(kind, id);
     if (!link) return res.status(404).end();
 
-    const upload = await fetch(link);
-    if (!upload.ok) throw new Error(`Notion file responded ${upload.status}`);
-
-    const original = sharp(Buffer.from(await upload.arrayBuffer()), { animated: true });
-    const { hasAlpha, pages = 1 } = await original.metadata();
-    // Empty space around a cut-out would push it out of line with the other projects.
-    if (kind === "project" && hasAlpha && pages === 1) {
-      original.trim({ background: "#00000000" });
-    }
-
-    const image = await original
-      .resize({ width, withoutEnlargement: true })
-      .webp({ quality: 75 })
-      .toBuffer();
+    const { data: image } = await toWebp(await openImage(kind, link), width);
 
     // The URL changes when the image does, so it can be cached for good.
     res.setHeader("Cache-Control", "public, max-age=31536000, s-maxage=31536000, immutable");

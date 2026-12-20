@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import Link from "next/link";
+import Picture from "components/Picture/Picture";
 import styles from "./Notion.module.css";
 import { Callout } from "./Callout";
 import { Code } from "./Code";
@@ -72,7 +73,16 @@ const renderBlock = (block: any) => {
       const caption = value.caption?.[0]?.plain_text ?? "";
       return (
         <figure className={styles.figure}>
-          <img width="100%" src={src} alt={caption} />
+          {value.stored ? (
+            <Picture
+              image={value.stored}
+              alt={caption}
+              sizes="(min-width: 800px) 760px, calc(100vw - 48px)"
+              width={1600}
+            />
+          ) : (
+            <img width="100%" src={src} alt={caption} />
+          )}
           {caption && <figcaption>{caption}</figcaption>}
         </figure>
       );
