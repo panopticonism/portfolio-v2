@@ -8,8 +8,17 @@ const POSTHOG_PATH = "/lantern";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  // PostHog's API paths end with a slash. Pages keep their canonical links.
+  // PostHog's API paths end with a slash, so only the other paths redirect.
   skipTrailingSlashRedirect: true,
+  async redirects() {
+    return [
+      {
+        source: `/:path((?!${POSTHOG_PATH.slice(1)}/).+)/`,
+        destination: "/:path",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {
