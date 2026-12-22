@@ -10,6 +10,7 @@ if (key) {
     ui_host: "https://eu.posthog.com",
     defaults: "2026-01-30",
     persistence: "memory",
+    reuseAnonymousId: true,
     disable_session_recording: true,
   });
 }
