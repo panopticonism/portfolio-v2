@@ -22,7 +22,7 @@
     "@vercel/blob": "^2.9.0",
     "classnames": "^2.3.2",
     "next": "^16.4.6",
-    "posthog-js": "^1.396.4",
+    "posthog-js": "^1.462.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "sharp": "^0.35.6",
